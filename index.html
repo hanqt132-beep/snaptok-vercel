@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapTok — Download TikTok HD Tanpa Watermark</title>
+  <meta name="description" content="Download video TikTok kualitas HD tanpa watermark. Cepat, gratis, dan tanpa instal aplikasi. Cukup paste link dan unduh." />
+  <meta property="og:title" content="SnapTok — TikTok Downloader HD" />
+  <meta property="og:description" content="Download video TikTok HD tanpa watermark. Gratis & cepat." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: rgba(255,255,255,0.04);
+      --surface-hover: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.09);
+      --border-hover: rgba(255,255,255,0.18);
+      --fg: #f0f0f5;
+      --muted: rgba(240,240,245,0.45);
+      --accent-1: #fe2c55;
+      --accent-2: #25f4ee;
+      --accent-3: #ff006e;
+      --grad: linear-gradient(135deg, var(--accent-1) 0%, #c800a1 50%, var(--accent-2) 100%);
+      --grad-text: linear-gradient(120deg, #fe2c55, #ff9100, #25f4ee);
+      --glow: 0 0 60px rgba(254,44,85,0.3), 0 0 120px rgba(37,244,238,0.15);
+      --r: 16px;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── AMBIENT ORBS ── */
+    .orbs {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.18;
+      animation: drift 20s ease-in-out infinite;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--accent-1); top: -120px; left: -120px; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: var(--accent-2); top: 20%; right: -100px; animation-delay: -7s; }
+    .orb-3 { width: 350px; height: 350px; background: #7c3aed; bottom: -80px; left: 30%; animation-delay: -14s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    /* ── LAYOUT ── */
+    .wrapper { position: relative; z-index: 1; }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 32px;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--fg);
+    }
+    .logo-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(254,44,85,0.4);
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 20px; height: 20px; fill: white; }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .tiktok-link {
+      font-size: 0.82rem; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .tiktok-link:hover { color: var(--fg); }
+
+    /* ── HERO ── */
+    main { max-width: 760px; margin: 0 auto; padding: 40px 24px 120px; }
+
+    .hero { text-align: center; padding: 0 0 48px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.75rem; color: var(--muted);
+      backdrop-filter: blur(12px);
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+    }
+    .h1-accent {
+      background: var(--grad-text);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 500px; margin-inline: auto;
+      font-weight: 300;
+    }
+
+    /* ── SEARCH FORM ── */
+    .search-box {
+      margin-top: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px;
+      display: flex; gap: 8px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(20px);
+    }
+    .search-box:focus-within {
+      border-color: rgba(254,44,85,0.5);
+      box-shadow: 0 0 0 4px rgba(254,44,85,0.08), var(--glow);
+    }
+
+    #url-input {
+      flex: 1; min-width: 0;
+      background: none; border: none; outline: none;
+      padding: 14px 18px;
+      font-size: 0.95rem; font-family: var(--font-body);
+      color: var(--fg);
+    }
+    #url-input::placeholder { color: var(--muted); }
+
+    .btn-submit {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--grad);
+      color: white; border: none; outline: none; cursor: pointer;
+      padding: 14px 24px; border-radius: 14px;
+      font-size: 0.9rem; font-weight: 600; font-family: var(--font-body);
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.3s;
+      box-shadow: 0 4px 24px rgba(254,44,85,0.35);
+      white-space: nowrap;
+    }
+    .btn-submit:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 8px 32px rgba(254,44,85,0.45); }
+    .btn-submit:active:not(:disabled) { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-submit svg { width: 18px; height: 18px; }
+
+    /* ── ERROR ── */
+    .error-box {
+      margin-top: 16px;
+      background: rgba(254,44,85,0.08);
+      border: 1px solid rgba(254,44,85,0.25);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.875rem; color: #fca5a5;
+      display: none;
+    }
+    .error-box.visible { display: block; animation: fadeIn 0.2s ease; }
+
+    /* ── RESULT CARD ── */
+    .result {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: none;
+      backdrop-filter: blur(20px);
+      animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .result.visible { display: block; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    .result-inner {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0;
+    }
+
+    .video-col {
+      background: #000;
+      position: relative; overflow: hidden;
+    }
+    .video-col video,
+    .video-col img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 9/16;
+    }
+    .video-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 6px;
+      padding: 3px 8px; font-size: 0.7rem; color: var(--fg);
+      font-weight: 500;
+    }
+
+    .info-col {
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .author-row { display: flex; align-items: center; gap: 10px; }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+    .author-name { font-weight: 600; font-size: 0.95rem; }
+    .author-handle { font-size: 0.8rem; color: var(--muted); }
+
+    .video-title {
+      font-size: 0.9rem; line-height: 1.55;
+      color: rgba(240,240,245,0.8);
+      display: -webkit-box;
+      -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stat-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px; text-align: center;
+    }
+    .stat-val { font-size: 0.85rem; font-weight: 600; font-family: var(--font-display); }
+    .stat-lbl { font-size: 0.65rem; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ── DOWNLOAD BUTTONS ── */
+    .dl-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+
+    .btn-dl-primary {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--grad);
+      color: white; text-decoration: none;
+      padding: 13px 20px; border-radius: 12px;
+      font-size: 0.875rem; font-weight: 600; font-family: var(--font-body);
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(254,44,85,0.3);
+    }
+    .btn-dl-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-dl-primary svg { width: 16px; height: 16px; }
+
+    .btn-dl-secondary {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border-hover);
+      color: var(--fg); text-decoration: none;
+      padding: 11px 20px; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 500; font-family: var(--font-body);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-dl-secondary:hover { background: rgba(255,255,255,0.1); }
+    .btn-dl-secondary svg { width: 14px; height: 14px; opacity: 0.7; }
+
+    /* ── MUSIC BAR ── */
+    .music-bar {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .music-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      animation: spin 8s linear infinite;
+    }
+    .music-icon svg { width: 14px; height: 14px; fill: white; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .music-title { font-size: 0.82rem; color: var(--muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ── FEATURE CARDS ── */
+    .features {
+      margin-top: 64px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .feat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 20px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .feat:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+    .feat-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(254,44,85,0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .feat-icon svg { width: 18px; height: 18px; }
+    .feat-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .feat-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 80px; text-align: center;
+      font-size: 0.75rem; color: var(--muted);
+      padding-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    /* ── SPINNER ── */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: rotate 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* ── LOADING SKELETON ── */
+    .skeleton { display: none; margin-top: 36px; }
+    .skeleton.visible { display: block; }
+    .skel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px;
+      display: grid; grid-template-columns: 200px 1fr; gap: 20px;
+    }
+    .skel-block {
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 200% 100%;
+      border-radius: 10px;
+      animation: shimmer 1.5s ease-in-out infinite;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      header { padding: 18px 20px; }
+      main { padding: 24px 16px 80px; }
+      .search-box { flex-direction: column; }
+      .btn-submit { width: 100%; justify-content: center; }
+      .result-inner { grid-template-columns: 1fr; }
+      .video-col video, .video-col img { aspect-ratio: 16/9; max-height: 240px; }
+      .features { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="wrapper">
+    <header>
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </div>
+        <span class="logo-text">SnapTok</span>
+      </a>
+      <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" class="tiktok-link">TikTok ↗</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge">
+          <div class="badge-dot"></div>
+          Gratis · Tanpa watermark · Kualitas HD
+        </div>
+        <h1>
+          Download TikTok<br>
+          <span class="h1-accent">Tanpa Watermark</span>
+        </h1>
+        <p class="hero-sub">
+          Paste link video TikTok — unduh dalam kualitas terbaik. Cepat, gratis, tanpa daftar.
+        </p>
+      </section>
+
+      <div class="search-box">
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://www.tiktok.com/@user/video/..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn-submit" id="submit-btn" onclick="handleDownload()">
+          <span id="btn-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Download
+          </span>
+        </button>
+      </div>
+
+      <div class="error-box" id="error-box"></div>
+
+      <!-- Skeleton loader -->
+      <div class="skeleton" id="skeleton">
+        <div class="skel-card">
+          <div class="skel-block" style="height:300px;border-radius:14px;"></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="skel-block" style="height:20px;width:60%;"></div>
+            <div class="skel-block" style="height:14px;width:40%;"></div>
+            <div class="skel-block" style="height:60px;"></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <div class="skel-block" style="height:50px;"></div>
+              <div class="skel-block" style="height:50px;"></div>
+              <div class="skel-block" style="height:50px;"></div>
+              <div class="skel-block" style="height:50px;"></div>
+            </div>
+            <div class="skel-block" style="height:44px;border-radius:12px;margin-top:auto;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result" id="result"></div>
+
+      <!-- Features -->
+      <div class="features">
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fe2c55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </div>
+          <div class="feat-title">Tanpa Watermark</div>
+          <div class="feat-desc">Video bersih tanpa logo TikTok. Siap re-upload ke mana saja.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#25f4ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="feat-title">Kualitas HD</div>
+          <div class="feat-desc">Resolusi tertinggi yang tersedia dari sumber aslinya.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="feat-title">Aman & Privat</div>
+          <div class="feat-desc">Tidak perlu login. Tidak ada data tersimpan di server kami.</div>
+        </div>
+      </div>
+
+      <footer>
+        SnapTok tidak berafiliasi dengan TikTok / ByteDance.<br>
+        Gunakan hanya untuk konten yang Anda miliki haknya.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function formatNum(n) {
+      if (!n && n !== 0) return '—';
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function safeFilePart(v) {
+      return (v || 'media').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 60);
+    }
+
+    function proxyUrl(mediaUrl, label, ext, disposition = 'attachment') {
+      const p = new URLSearchParams({
+        url: mediaUrl,
+        filename: `snaptok-${label}.${ext}`,
+        disposition,
+      });
+      return `/api/proxy?${p.toString()}`;
+    }
+
+    function dlIcon() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`;
+    }
+    function musicIcon() {
+      return `<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 01-6 0 3 3 0 016 0zm12-2a3 3 0 01-6 0 3 3 0 016 0z"/></svg>`;
+    }
+
+    function renderResult(d) {
+      const previewSrc = d.download?.no_watermark || d.download?.hd || d.download?.watermark || null;
+      const id = safeFilePart(d.id);
+
+      const mediaEl = previewSrc
+        ? `<video src="${proxyUrl(previewSrc, id + '-preview', 'mp4', 'inline')}" poster="${d.cover || ''}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:9/16"></video>`
+        : `<img src="${d.cover || ''}" alt="" style="width:100%;aspect-ratio:9/16;object-fit:cover;display:block">`;
+
+      const hdBtn = d.download?.no_watermark
+        ? `<a href="${proxyUrl(d.download.no_watermark, id + '-hd', 'mp4')}" download class="btn-dl-primary">${dlIcon()} Download HD (No Watermark)</a>`
+        : '';
+
+      const audioBtn = d.music
+        ? `<a href="${proxyUrl(d.music, id + '-audio', 'mp3')}" download class="btn-dl-secondary">${dlIcon()} Download Audio (MP3)</a>`
+        : '';
+
+      const wmBtn = d.download?.watermark
+        ? `<a href="${proxyUrl(d.download.watermark, id + '-wm', 'mp4')}" download class="btn-dl-secondary" style="color:var(--muted)">${dlIcon()} Dengan Watermark</a>`
+        : '';
+
+      const musicBar = d.music
+        ? `<div class="music-bar">
+            <div class="music-icon">${musicIcon()}</div>
+            <div class="music-title">♪ ${d.music_title || 'Audio Asli'}</div>
+            <a href="${proxyUrl(d.music, id + '-audio', 'mp3')}" download class="btn-dl-secondary" style="flex-shrink:0;padding:8px 12px;font-size:0.75rem">${dlIcon()} MP3</a>
+          </div>`
+        : '';
+
+      const dur = d.duration ? `<span class="video-badge">${Math.floor(d.duration/60)}:${String(d.duration%60).padStart(2,'0')}</span>` : '';
+
+      return `
+        <div class="result-inner">
+          <div class="video-col">
+            ${mediaEl}
+            ${dur}
+          </div>
+          <div class="info-col">
+            <div class="author-row">
+              ${d.author?.avatar ? `<img src="${d.author.avatar}" class="author-avatar" alt="">` : ''}
+              <div>
+                <div class="author-name">${d.author?.nickname || '—'}</div>
+                <div class="author-handle">@${d.author?.unique_id || '—'}</div>
+              </div>
+            </div>
+            <p class="video-title">${d.title || ''}</p>
+            <div class="stats-row">
+              ${[['▶', d.stats?.play_count,'Play'],['♥', d.stats?.digg_count,'Like'],['💬', d.stats?.comment_count,'Komen'],['↗', d.stats?.share_count,'Share']].map(([ic,v,l]) =>
+                `<div class="stat-item"><div class="stat-val">${formatNum(v)}</div><div class="stat-lbl">${l}</div></div>`
+              ).join('')}
+            </div>
+            <div class="dl-buttons">
+              ${hdBtn}
+              ${wmBtn}
+            </div>
+          </div>
+        </div>
+        ${musicBar}
+      `;
+    }
+
+    async function handleDownload() {
+      const input = document.getElementById('url-input');
+      const btn = document.getElementById('submit-btn');
+      const label = document.getElementById('btn-label');
+      const errorBox = document.getElementById('error-box');
+      const skeleton = document.getElementById('skeleton');
+      const result = document.getElementById('result');
+
+      errorBox.textContent = '';
+      errorBox.classList.remove('visible');
+      result.classList.remove('visible');
+      result.innerHTML = '';
+
+      const url = input.value.trim();
+      if (!url) { showError('Masukkan link TikTok terlebih dahulu.'); return; }
+      if (!/tiktok\.com/i.test(url)) { showError('Link tidak valid. Pastikan ini link TikTok.'); return; }
+
+      btn.disabled = true;
+      label.innerHTML = `<span class="spinner"></span> Memproses…`;
+      skeleton.classList.add('visible');
+
+      try {
+        const res = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Gagal mengambil video.');
+        skeleton.classList.remove('visible');
+        result.innerHTML = renderResult(data);
+        result.classList.add('visible');
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        skeleton.classList.remove('visible');
+        showError(err.message || 'Terjadi kesalahan tak terduga.');
+      } finally {
+        btn.disabled = false;
+        label.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:4px;width:18px;height:18px"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Download`;
+      }
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('error-box');
+      box.textContent = msg;
+      box.classList.add('visible');
+    }
+
+    document.getElementById('url-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleDownload();
+    });
+  </script>
+</body>
+</html>

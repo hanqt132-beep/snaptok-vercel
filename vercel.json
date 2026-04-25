@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/api/download", "destination": "/api/download" },
+    { "source": "/api/proxy", "destination": "/api/proxy" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ]
+}
